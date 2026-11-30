@@ -1,0 +1,41 @@
+# Workstation and test artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.coverage
+.pytest_cache/
+.local-test/
+dist/
+
+# Local credentials and caches
+.env
+.env.*
+*.pem
+*.key
+.wrangler/
+.openai/
+
+# Private audit and data inputs
+audit/
+logs/
+backups/
+database/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sqbpro
+data/raw/
+data/road_attributes/
+data/night_driving/
+data/itineraries/
+
+# Geographic snapshot inputs and local routing outputs
+*.osm.pbf
+*.osrm
+*.osrm.*

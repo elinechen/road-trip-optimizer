@@ -1,0 +1,136 @@
+{
+  "release": "southwest-2026-11-01-osrm-26.11.0",
+  "source_date": "2026-11-01",
+  "license": "ODbL-1.0",
+  "inputs": [
+    {
+      "region": "arizona",
+      "file": "arizona-261101.osm.pbf",
+      "url": "https://download.geofabrik.de/north-america/us/arizona/arizona-261101.osm.pbf",
+      "publisher_md5": "3ca846b1520fc3b8ebb1f0d976f896f7"
+    },
+    {
+      "region": "california",
+      "file": "california-261101.osm.pbf",
+      "url": "https://download.geofabrik.de/north-america/us/california/california-261101.osm.pbf",
+      "publisher_md5": "c9ff184c49fab0e903c336355b23afd1"
+    },
+    {
+      "region": "nevada",
+      "file": "nevada-261101.osm.pbf",
+      "url": "https://download.geofabrik.de/north-america/us/nevada/nevada-261101.osm.pbf",
+      "publisher_md5": "9a5fc89203373d263006c7b3cd2ae751"
+    },
+    {
+      "region": "new-mexico",
+      "file": "new-mexico-261101.osm.pbf",
+      "url": "https://download.geofabrik.de/north-america/us/new-mexico/new-mexico-261101.osm.pbf",
+      "publisher_md5": "86fe9878f85b146ee9466b386570a70e"
+    },
+    {
+      "region": "utah",
+      "file": "utah-261101.osm.pbf",
+      "url": "https://download.geofabrik.de/north-america/us/utah/utah-261101.osm.pbf",
+      "publisher_md5": "9d79a1ec553a5a9447c3791eeed9f692"
+    }
+  ],
+  "runtime": {
+    "osrm-backend": {
+      "version": "26.11.0",
+      "arm64_sequoia_sha256": "bc3a080fe2faa416ab6ef2fa87dc751889d2b30f2b82cd2036f197da3cc0976d"
+    },
+    "osmium-tool": {
+      "version": "1.19.1",
+      "revision": 1,
+      "arm64_sequoia_sha256": "37ee8165ca3d08b499c78c2c97d84ba40afed80579e4123d98e17b6ed85cb0cc"
+    }
+  },
+  "corridor_bbox": [
+    -117.5,
+    32.5,
+    -108.8,
+    38.0
+  ],
+  "las_vegas_strip_bbox": [
+    -115.19,
+    36.083,
+    -115.148,
+    36.145
+  ],
+  "minimum_boundary_clearance_m": 20000,
+  "maximum_waypoint_snap_m": 1500,
+  "cities": [
+    {
+      "id": 1,
+      "name": "Kingman",
+      "state": "Arizona",
+      "lat": 35.1894,
+      "lon": -114.053,
+      "radius_km": 16
+    },
+    {
+      "id": 2,
+      "name": "Seligman",
+      "state": "Arizona",
+      "lat": 35.3256129,
+      "lon": -112.8572468,
+      "radius_km": 9
+    },
+    {
+      "id": 3,
+      "name": "Williams",
+      "state": "Arizona",
+      "lat": 35.2495,
+      "lon": -112.191,
+      "radius_km": 16
+    },
+    {
+      "id": 4,
+      "name": "Flagstaff",
+      "state": "Arizona",
+      "lat": 35.1983,
+      "lon": -111.6513,
+      "radius_km": 26
+    },
+    {
+      "id": 5,
+      "name": "Winslow",
+      "state": "Arizona",
+      "lat": 35.0242,
+      "lon": -110.6974,
+      "radius_km": 17
+    },
+    {
+      "id": 6,
+      "name": "Holbrook",
+      "state": "Arizona",
+      "lat": 34.9022,
+      "lon": -110.1582,
+      "radius_km": 17
+    },
+    {
+      "id": 7,
+      "name": "Grand Canyon Village",
+      "state": "Arizona",
+      "lat": 36.0594832,
+      "lon": -112.1579125,
+      "radius_km": 13
+    },
+    {
+      "id": 8,
+      "name": "Tusayan",
+      "state": "Arizona",
+      "lat": 35.9736,
+      "lon": -112.1266,
+      "radius_km": 10
+    },
+    {
+      "id": 9,
+      "name": "Las Vegas",
+      "state": "Nevada",
+      "lat": 36.1699,
+      "lon": -115.1398,
+      "radius_km": 26
+    }
+  ]
+}

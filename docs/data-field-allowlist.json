@@ -1,0 +1,80 @@
+{
+  "dataset": [
+    "version",
+    "source",
+    "cities",
+    "attractions",
+    "hotels",
+    "routes",
+    "details"
+  ],
+  "city": [
+    "id",
+    "name",
+    "state",
+    "lat",
+    "lon"
+  ],
+  "attraction": [
+    "id",
+    "city",
+    "name",
+    "type",
+    "lat",
+    "lon",
+    "minutes",
+    "source"
+  ],
+  "hotel": [
+    "id",
+    "city",
+    "name",
+    "type",
+    "lat",
+    "lon"
+  ],
+  "route": [
+    "seconds",
+    "meters"
+  ],
+  "detail": [
+    "geometry",
+    "edges",
+    "gap"
+  ],
+  "edge": [
+    "seconds",
+    "lat",
+    "lon",
+    "road",
+    "lighting"
+  ],
+  "osm_dataset": [
+    "version",
+    "source",
+    "cities",
+    "attractions",
+    "hotels",
+    "routes",
+    "details",
+    "snapshot",
+    "sourceDate",
+    "data_license",
+    "attribution",
+    "unavailable"
+  ],
+  "osm_edge_tuple": [
+    "seconds",
+    "lat",
+    "lon",
+    "road",
+    "lighting"
+  ],
+  "osm_detail": [
+    "geometry",
+    "edges",
+    "gap",
+    "seconds",
+    "meters"
+  ]
+}

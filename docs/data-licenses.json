@@ -1,0 +1,53 @@
+[
+  {
+    "source": "Project-authored synthetic demo",
+    "use": "Nine geographic city labels with rounded reference points, fictional places, a generated route matrix, and two generated road profiles",
+    "license": "MIT",
+    "distribution": "Covered by the approved project license",
+    "artifact": "tests/fixtures/synthetic-dataset.json"
+  },
+  {
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "use": "Optional online basemap and locally generated versioned geographic catalog and routes",
+    "distribution": "Basemap attribution appears in the app. The full machine-readable derivative, notice, and provenance are available in the approved Pages preview under ODbL 1.0.",
+    "artifact": "web/data/dataset.json",
+    "notice": "web/data/NOTICE.txt",
+    "provenance": "web/data/provenance.json",
+    "references": [
+      "https://www.openstreetmap.org/copyright",
+      "https://opendatacommons.org/licenses/odbl/1-0/",
+      "https://operations.osmfoundation.org/policies/tiles/",
+      "https://download.geofabrik.de/technical.html"
+    ]
+  },
+  {
+    "source": "Project OSRM and FOSSGIS",
+    "license": "BSD-2-Clause for the OSRM engine. Hosted service policy applies separately.",
+    "use": "Local offline graph preparation and routing over pinned OSM data",
+    "distribution": "Engine and old hosted outputs excluded. Generated geographic data has its own ODbL notice.",
+    "references": [
+      "https://github.com/Project-OSRM/osrm-backend/blob/master/LICENSE.TXT",
+      "https://routing.openstreetmap.de/about.html"
+    ]
+  },
+  {
+    "source": "Leaflet 1.9.4",
+    "license": "BSD-2-Clause",
+    "use": "Self-hosted optional interactive map runtime",
+    "distribution": "Unmodified JavaScript and CSS with original license and integrity checks.",
+    "references": [
+      "https://leafletjs.com/install.html",
+      "https://raw.githubusercontent.com/Leaflet/Leaflet/v1.9.4/LICENSE"
+    ]
+  },
+  {
+    "source": "NOAA Global Monitoring Laboratory",
+    "use": "Published solar equations implemented locally",
+    "distribution": "Project implementation with attribution. No hosted service responses or third-party NOAA-page assets.",
+    "references": [
+      "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+      "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "corridor_sha256": "c9be1d5192708c7db770616b2f72eaa1957307a984304d6f9a8904ea5ad485ba",
+  "data_license": "ODbL-1.0",
+  "graph": {
+    "bbox": [
+      -117.5,
+      32.5,
+      -108.8,
+      38.0
+    ],
+    "commands": [
+      "osmium merge",
+      "osmium extract smart multipolygon,restriction",
+      "osrm-extract car threads=4",
+      "osrm-partition threads=4",
+      "osrm-customize threads=4"
+    ],
+    "profile_sha256": {
+      "bicycle.lua": "4e00933450e4d8299c38c3f069e068d038af924b7a84a5f2380402cbcf9950a5",
+      "car.lua": "57778a757711e2ebef95d304e03e6ddf1a5693110d13a151914642344d59fa66",
+      "debug_example.lua": "f3ce249b9f65e0a966960504322a511e9ac23e28aa805b9aad326fce854eb1b9",
+      "debug_way.lua": "45b221bc598b0993bab14c6183bee15b919f7eb4356307b1ea8ea746aad952b2",
+      "examples/postgis.lua": "bc4ac3ad4b31239fb5bc8888189b0095a6219887bcbcfcc6491bf4456aa1100b",
+      "foot.lua": "74e231f81301d89a10e2bd0e67b787147c761b3ee06f665426e21a9b736372f4",
+      "foot_area.lua": "e5262dc1fc2c62bdec26aa6afeb02d3e9669987a37e3975b04f5ba9d47d3fc66",
+      "lib/access.lua": "ca4d1e49df9edbcab19a1fbda9d49f9caae1318469fa46130765f19076f7a4d0",
+      "lib/destination.lua": "3f28e1a7e6d06352146d6bc213bb6f0536f65dec57a1794f3f34285bbc90057b",
+      "lib/guidance.lua": "e9ba9926d6bb687c10377d500cb957a45a534606924ea0ac3248e2ee1c78c0dc",
+      "lib/maxspeed.lua": "1a0503cbd4c748d47eef5c606cc13d216aac7363232f7aad8bd76559c8e9e5c8",
+      "lib/measure.lua": "b7035a033bc36c65bbeda100e3832b1160cbfdee82f01d8548e5e6d396d7213f",
+      "lib/obstacles.lua": "2b6ba1489e1ea86838a7fb4ae69e793708dce602843ba7f255abd9a0b50b3238",
+      "lib/pprint.lua": "c00090d5c89bde6647e93a5c79f67546bea67d0d5d9c105b838dcabf88ec8aba",
+      "lib/profile_debugger.lua": "8e2e9f4769a7a3d0ad939ca3781860dfafc0bfb492a7cfbd486f62a056d1f23b",
+      "lib/relations.lua": "9a099167d9d988f8873e0852f7ff101170f06ca6e43acc5f0d4fb117ca5b2a24",
+      "lib/sequence.lua": "ac44c891d08f372339033d76d18e2b4a007108d046eb1b8f99d591ffbc8a8e24",
+      "lib/set.lua": "b15c73127b0e1866ccde4c6a7790793b0b48fc8a9aa692cf924514f50caf4bc3",
+      "lib/tags.lua": "b381372b9922657c4db41cc84cee73fb8e195afb6e9eaf1fcd8fcdb8f53d22fa",
+      "lib/traffic_signal.lua": "dcb87352dbb9354b3bcc4c5705a589395090a42da720c7a4b892c22d02d91447",
+      "lib/utils.lua": "1be04b57840cf3fb40944842c2a77cd186c4d2bdf290f7b0f190d44f15fb4a08",
+      "lib/way_handlers.lua": "4d503da9a7d1fb2228f869e218404524cf9cca7027c382e06ae65830f007a6c0",
+      "rasterbot.lua": "633cdd049af54f791225d23165b12b70bc4cfc10c77008fbc27c8e59e491d840",
+      "rasterbotinterp.lua": "2130aa97574e22b0c9bb0bbef6924bc09428d159f19d5126c715168e3e36cc6c",
+      "test.lua": "c90b9154963b0bf9c01ebac1c3e3c20f441509daad94ca6437d00c4e344ea9f1",
+      "testbot.lua": "c881111dcff6bbabdfe79128dd5350b39b21c62ff8cefaf07bc94141b146c4b5",
+      "turnbot.lua": "c0a7c8a36043c7065326621672b0fc253bf758a9d55dc1b3e8733857028bcf05"
+    },
+    "source_sha256": {
+      "arizona": "2cf30ec36ba4d77db381324e23663c7c0e3bf263347c373aa94fe5eb9f3bfc2d",
+      "california": "b37401f9980b4d31b0fda4f1ee9ddf5ce637f1cb30d4317bbab61df301955390",
+      "nevada": "b2cd62ddd0c6bafc96747334e96da6301e2ac5a50bd80ee5b7bfdb790878d0e5",
+      "new-mexico": "804e6fc26f78d21c556398676c312ea119268262d4c0cbf70c2257dfe0d4a0fe",
+      "utah": "87ea111921cd6f77a6531e6a439ee14cf8762205821646b694d3cd218dd2f82f"
+    },
+    "versions": {
+      "osmium": "osmium version 1.19.1",
+      "osrm-customize": "v26.11.0",
+      "osrm-extract": "v26.11.0",
+      "osrm-partition": "v26.11.0",
+      "osrm-routed": "v26.11.0"
+    }
+  },
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "output": {
+    "bytes": 7535738,
+    "sha256": "22b201abb793e39f105c67c3d802cc6f9d9daf692b065ea2633ff3ba0f54a60d"
+  },
+  "replication_timestamp": "2026-11-01T21:21:36Z",
+  "route_query": "alternatives=false&overview=full&geometries=geojson&annotations=nodes%2Cdistance%2Cduration&generate_hints=false&radiuses=1500%3B1500&steps=false",
+  "snapshot": "southwest-2026-11-01-osrm-26.11.0",
+  "source_date": "2026-11-01",
+  "source_inputs": {
+    "arizona": {
+      "bytes": 304518372,
+      "file": "arizona-261101.osm.pbf",
+      "publisher_md5": "3ca846b1520fc3b8ebb1f0d976f896f7",
+      "region": "arizona",
+      "sha256": "2cf30ec36ba4d77db381324e23663c7c0e3bf263347c373aa94fe5eb9f3bfc2d",
+      "url": "https://download.geofabrik.de/north-america/us/arizona/arizona-261101.osm.pbf"
+    },
+    "california": {
+      "bytes": 1334604402,
+      "file": "california-261101.osm.pbf",
+      "publisher_md5": "c9ff184c49fab0e903c336355b23afd1",
+      "region": "california",
+      "sha256": "b37401f9980b4d31b0fda4f1ee9ddf5ce637f1cb30d4317bbab61df301955390",
+      "url": "https://download.geofabrik.de/north-america/us/california/california-261101.osm.pbf"
+    },
+    "nevada": {
+      "bytes": 124055717,
+      "file": "nevada-261101.osm.pbf",
+      "publisher_md5": "9a5fc89203373d263006c7b3cd2ae751",
+      "region": "nevada",
+      "sha256": "b2cd62ddd0c6bafc96747334e96da6301e2ac5a50bd80ee5b7bfdb790878d0e5",
+      "url": "https://download.geofabrik.de/north-america/us/nevada/nevada-261101.osm.pbf"
+    },
+    "new-mexico": {
+      "bytes": 136732018,
+      "file": "new-mexico-261101.osm.pbf",
+      "publisher_md5": "86fe9878f85b146ee9466b386570a70e",
+      "region": "new-mexico",
+      "sha256": "804e6fc26f78d21c556398676c312ea119268262d4c0cbf70c2257dfe0d4a0fe",
+      "url": "https://download.geofabrik.de/north-america/us/new-mexico/new-mexico-261101.osm.pbf"
+    },
+    "utah": {
+      "bytes": 171088096,
+      "file": "utah-261101.osm.pbf",
+      "publisher_md5": "9d79a1ec553a5a9447c3791eeed9f692",
+      "region": "utah",
+      "sha256": "87ea111921cd6f77a6531e6a439ee14cf8762205821646b694d3cd218dd2f82f",
+      "url": "https://download.geofabrik.de/north-america/us/utah/utah-261101.osm.pbf"
+    }
+  }
+}

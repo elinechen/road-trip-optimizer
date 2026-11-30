@@ -1,0 +1,1139 @@
+{
+  "version": 1,
+  "source": "synthetic_demo",
+  "cities": [
+    {
+      "id": 1,
+      "name": "Kingman",
+      "state": "Arizona",
+      "lat": 35.2,
+      "lon": -114.05
+    },
+    {
+      "id": 2,
+      "name": "Seligman",
+      "state": "Arizona",
+      "lat": 35.33,
+      "lon": -112.88
+    },
+    {
+      "id": 3,
+      "name": "Williams",
+      "state": "Arizona",
+      "lat": 35.25,
+      "lon": -112.19
+    },
+    {
+      "id": 4,
+      "name": "Flagstaff",
+      "state": "Arizona",
+      "lat": 35.2,
+      "lon": -111.65
+    },
+    {
+      "id": 5,
+      "name": "Winslow",
+      "state": "Arizona",
+      "lat": 35.02,
+      "lon": -110.7
+    },
+    {
+      "id": 6,
+      "name": "Holbrook",
+      "state": "Arizona",
+      "lat": 34.91,
+      "lon": -110.17
+    },
+    {
+      "id": 7,
+      "name": "Grand Canyon Village",
+      "state": "Arizona",
+      "lat": 36.05,
+      "lon": -112.14
+    },
+    {
+      "id": 8,
+      "name": "Tusayan",
+      "state": "Arizona",
+      "lat": 35.98,
+      "lon": -112.12
+    },
+    {
+      "id": 9,
+      "name": "Las Vegas",
+      "state": "Nevada",
+      "lat": 36.17,
+      "lon": -115.14
+    }
+  ],
+  "attractions": [
+    {
+      "id": 101,
+      "city": 1,
+      "name": "Kingman Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 35.212,
+      "lon": -114.022,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 102,
+      "city": 1,
+      "name": "Kingman Trailhead Loop",
+      "type": "trailhead",
+      "lat": 35.189,
+      "lon": -114.013,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 103,
+      "city": 1,
+      "name": "Kingman Regional History Exhibit",
+      "type": "museum",
+      "lat": 35.209,
+      "lon": -114.072,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 104,
+      "city": 1,
+      "name": "Kingman Rim View",
+      "type": "viewpoint",
+      "lat": 35.184,
+      "lon": -114.069,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 201,
+      "city": 2,
+      "name": "Seligman Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 35.342,
+      "lon": -112.852,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 202,
+      "city": 2,
+      "name": "Seligman Trailhead Loop",
+      "type": "trailhead",
+      "lat": 35.319,
+      "lon": -112.843,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 203,
+      "city": 2,
+      "name": "Seligman Regional History Exhibit",
+      "type": "museum",
+      "lat": 35.339,
+      "lon": -112.902,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 204,
+      "city": 2,
+      "name": "Seligman Rim View",
+      "type": "viewpoint",
+      "lat": 35.314,
+      "lon": -112.899,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 301,
+      "city": 3,
+      "name": "Williams Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 35.262,
+      "lon": -112.162,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 302,
+      "city": 3,
+      "name": "Williams Trailhead Loop",
+      "type": "trailhead",
+      "lat": 35.239,
+      "lon": -112.153,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 303,
+      "city": 3,
+      "name": "Williams Regional History Exhibit",
+      "type": "museum",
+      "lat": 35.259,
+      "lon": -112.212,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 304,
+      "city": 3,
+      "name": "Williams Rim View",
+      "type": "viewpoint",
+      "lat": 35.234,
+      "lon": -112.209,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 401,
+      "city": 4,
+      "name": "Flagstaff Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 35.212,
+      "lon": -111.622,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 402,
+      "city": 4,
+      "name": "Flagstaff Trailhead Loop",
+      "type": "trailhead",
+      "lat": 35.189,
+      "lon": -111.613,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 403,
+      "city": 4,
+      "name": "Flagstaff Regional History Exhibit",
+      "type": "museum",
+      "lat": 35.209,
+      "lon": -111.672,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 404,
+      "city": 4,
+      "name": "Flagstaff Rim View",
+      "type": "viewpoint",
+      "lat": 35.184,
+      "lon": -111.669,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 501,
+      "city": 5,
+      "name": "Winslow Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 35.032,
+      "lon": -110.672,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 502,
+      "city": 5,
+      "name": "Winslow Trailhead Loop",
+      "type": "trailhead",
+      "lat": 35.009,
+      "lon": -110.663,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 503,
+      "city": 5,
+      "name": "Winslow Regional History Exhibit",
+      "type": "museum",
+      "lat": 35.029,
+      "lon": -110.722,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 504,
+      "city": 5,
+      "name": "Winslow Rim View",
+      "type": "viewpoint",
+      "lat": 35.004,
+      "lon": -110.719,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 601,
+      "city": 6,
+      "name": "Holbrook Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 34.922,
+      "lon": -110.142,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 602,
+      "city": 6,
+      "name": "Holbrook Trailhead Loop",
+      "type": "trailhead",
+      "lat": 34.899,
+      "lon": -110.133,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 603,
+      "city": 6,
+      "name": "Holbrook Regional History Exhibit",
+      "type": "museum",
+      "lat": 34.919,
+      "lon": -110.192,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 604,
+      "city": 6,
+      "name": "Holbrook Rim View",
+      "type": "viewpoint",
+      "lat": 34.894,
+      "lon": -110.189,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 701,
+      "city": 7,
+      "name": "Grand Canyon Village Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 36.062,
+      "lon": -112.112,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 702,
+      "city": 7,
+      "name": "Grand Canyon Village Trailhead Loop",
+      "type": "trailhead",
+      "lat": 36.039,
+      "lon": -112.103,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 703,
+      "city": 7,
+      "name": "Grand Canyon Village Regional History Exhibit",
+      "type": "museum",
+      "lat": 36.059,
+      "lon": -112.162,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 704,
+      "city": 7,
+      "name": "Grand Canyon Village Rim View",
+      "type": "viewpoint",
+      "lat": 36.034,
+      "lon": -112.159,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 801,
+      "city": 8,
+      "name": "Tusayan Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 35.992,
+      "lon": -112.092,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 802,
+      "city": 8,
+      "name": "Tusayan Trailhead Loop",
+      "type": "trailhead",
+      "lat": 35.969,
+      "lon": -112.083,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 803,
+      "city": 8,
+      "name": "Tusayan Regional History Exhibit",
+      "type": "museum",
+      "lat": 35.989,
+      "lon": -112.142,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 804,
+      "city": 8,
+      "name": "Tusayan Rim View",
+      "type": "viewpoint",
+      "lat": 35.964,
+      "lon": -112.139,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 901,
+      "city": 9,
+      "name": "Las Vegas Mesa Overlook",
+      "type": "viewpoint",
+      "lat": 36.182,
+      "lon": -115.112,
+      "minutes": 30,
+      "source": "estimated_default"
+    },
+    {
+      "id": 902,
+      "city": 9,
+      "name": "Las Vegas Trailhead Loop",
+      "type": "trailhead",
+      "lat": 36.159,
+      "lon": -115.103,
+      "minutes": 60,
+      "source": "estimated_default"
+    },
+    {
+      "id": 903,
+      "city": 9,
+      "name": "Las Vegas Regional History Exhibit",
+      "type": "museum",
+      "lat": 36.179,
+      "lon": -115.162,
+      "minutes": 90,
+      "source": "estimated_default"
+    },
+    {
+      "id": 904,
+      "city": 9,
+      "name": "Las Vegas Rim View",
+      "type": "viewpoint",
+      "lat": 36.154,
+      "lon": -115.159,
+      "minutes": 30,
+      "source": "estimated_default"
+    }
+  ],
+  "hotels": [
+    {
+      "id": 101,
+      "city": 1,
+      "name": "Kingman Demo Lodge",
+      "type": "hotel",
+      "lat": 35.207,
+      "lon": -114.034
+    },
+    {
+      "id": 102,
+      "city": 1,
+      "name": "Kingman Demo Motor Inn",
+      "type": "motel",
+      "lat": 35.188,
+      "lon": -114.045
+    },
+    {
+      "id": 103,
+      "city": 1,
+      "name": "Kingman Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 35.206,
+      "lon": -114.067
+    },
+    {
+      "id": 201,
+      "city": 2,
+      "name": "Seligman Demo Lodge",
+      "type": "hotel",
+      "lat": 35.337,
+      "lon": -112.864
+    },
+    {
+      "id": 202,
+      "city": 2,
+      "name": "Seligman Demo Motor Inn",
+      "type": "motel",
+      "lat": 35.318,
+      "lon": -112.875
+    },
+    {
+      "id": 203,
+      "city": 2,
+      "name": "Seligman Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 35.336,
+      "lon": -112.897
+    },
+    {
+      "id": 301,
+      "city": 3,
+      "name": "Williams Demo Lodge",
+      "type": "hotel",
+      "lat": 35.257,
+      "lon": -112.174
+    },
+    {
+      "id": 302,
+      "city": 3,
+      "name": "Williams Demo Motor Inn",
+      "type": "motel",
+      "lat": 35.238,
+      "lon": -112.185
+    },
+    {
+      "id": 303,
+      "city": 3,
+      "name": "Williams Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 35.256,
+      "lon": -112.207
+    },
+    {
+      "id": 401,
+      "city": 4,
+      "name": "Flagstaff Demo Lodge",
+      "type": "hotel",
+      "lat": 35.207,
+      "lon": -111.634
+    },
+    {
+      "id": 402,
+      "city": 4,
+      "name": "Flagstaff Demo Motor Inn",
+      "type": "motel",
+      "lat": 35.188,
+      "lon": -111.645
+    },
+    {
+      "id": 403,
+      "city": 4,
+      "name": "Flagstaff Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 35.206,
+      "lon": -111.667
+    },
+    {
+      "id": 501,
+      "city": 5,
+      "name": "Winslow Demo Lodge",
+      "type": "hotel",
+      "lat": 35.027,
+      "lon": -110.684
+    },
+    {
+      "id": 502,
+      "city": 5,
+      "name": "Winslow Demo Motor Inn",
+      "type": "motel",
+      "lat": 35.008,
+      "lon": -110.695
+    },
+    {
+      "id": 503,
+      "city": 5,
+      "name": "Winslow Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 35.026,
+      "lon": -110.717
+    },
+    {
+      "id": 601,
+      "city": 6,
+      "name": "Holbrook Demo Lodge",
+      "type": "hotel",
+      "lat": 34.917,
+      "lon": -110.154
+    },
+    {
+      "id": 602,
+      "city": 6,
+      "name": "Holbrook Demo Motor Inn",
+      "type": "motel",
+      "lat": 34.898,
+      "lon": -110.165
+    },
+    {
+      "id": 603,
+      "city": 6,
+      "name": "Holbrook Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 34.916,
+      "lon": -110.187
+    },
+    {
+      "id": 701,
+      "city": 7,
+      "name": "Grand Canyon Village Demo Lodge",
+      "type": "hotel",
+      "lat": 36.057,
+      "lon": -112.124
+    },
+    {
+      "id": 702,
+      "city": 7,
+      "name": "Grand Canyon Village Demo Motor Inn",
+      "type": "motel",
+      "lat": 36.038,
+      "lon": -112.135
+    },
+    {
+      "id": 703,
+      "city": 7,
+      "name": "Grand Canyon Village Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 36.056,
+      "lon": -112.157
+    },
+    {
+      "id": 801,
+      "city": 8,
+      "name": "Tusayan Demo Lodge",
+      "type": "hotel",
+      "lat": 35.987,
+      "lon": -112.104
+    },
+    {
+      "id": 802,
+      "city": 8,
+      "name": "Tusayan Demo Motor Inn",
+      "type": "motel",
+      "lat": 35.968,
+      "lon": -112.115
+    },
+    {
+      "id": 803,
+      "city": 8,
+      "name": "Tusayan Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 35.986,
+      "lon": -112.137
+    },
+    {
+      "id": 901,
+      "city": 9,
+      "name": "Las Vegas Demo Lodge",
+      "type": "hotel",
+      "lat": 36.177,
+      "lon": -115.124
+    },
+    {
+      "id": 902,
+      "city": 9,
+      "name": "Las Vegas Demo Motor Inn",
+      "type": "motel",
+      "lat": 36.158,
+      "lon": -115.135
+    },
+    {
+      "id": 903,
+      "city": 9,
+      "name": "Las Vegas Demo Guesthouse",
+      "type": "guesthouse",
+      "lat": 36.176,
+      "lon": -115.157
+    }
+  ],
+  "routes": {
+    "1-2": {
+      "seconds": 6485.8,
+      "meters": 129716
+    },
+    "1-3": {
+      "seconds": 8913.2,
+      "meters": 196090
+    },
+    "1-4": {
+      "seconds": 10812.6,
+      "meters": 259503
+    },
+    "1-5": {
+      "seconds": 17741.3,
+      "meters": 372567
+    },
+    "1-6": {
+      "seconds": 18040.6,
+      "meters": 414933
+    },
+    "1-7": {
+      "seconds": 11808.9,
+      "meters": 236177
+    },
+    "1-8": {
+      "seconds": 10895.7,
+      "meters": 239705
+    },
+    "1-9": {
+      "seconds": 7179.9,
+      "meters": 172317
+    },
+    "2-1": {
+      "seconds": 5226.1,
+      "meters": 125427
+    },
+    "2-3": {
+      "seconds": 3382.7,
+      "meters": 77803
+    },
+    "2-4": {
+      "seconds": 6643.6,
+      "meters": 132872
+    },
+    "2-5": {
+      "seconds": 11061.5,
+      "meters": 243352
+    },
+    "2-6": {
+      "seconds": 12125.1,
+      "meters": 291003
+    },
+    "2-7": {
+      "seconds": 5909.6,
+      "meters": 124102
+    },
+    "2-8": {
+      "seconds": 5288.1,
+      "meters": 121627
+    },
+    "2-9": {
+      "seconds": 13122.8,
+      "meters": 262455
+    },
+    "3-1": {
+      "seconds": 9804.5,
+      "meters": 196090
+    },
+    "3-2": {
+      "seconds": 3421.5,
+      "meters": 75272
+    },
+    "3-4": {
+      "seconds": 2750.3,
+      "meters": 57757
+    },
+    "3-5": {
+      "seconds": 7194.0,
+      "meters": 165463
+    },
+    "3-6": {
+      "seconds": 11541.1,
+      "meters": 230822
+    },
+    "3-7": {
+      "seconds": 4777.4,
+      "meters": 105103
+    },
+    "3-8": {
+      "seconds": 4104.9,
+      "meters": 98517
+    },
+    "3-9": {
+      "seconds": 15760.6,
+      "meters": 330972
+    },
+    "4-1": {
+      "seconds": 12772.7,
+      "meters": 268226
+    },
+    "4-2": {
+      "seconds": 5777.0,
+      "meters": 132872
+    },
+    "4-3": {
+      "seconds": 2986.6,
+      "meters": 59731
+    },
+    "4-5": {
+      "seconds": 4398.2,
+      "meters": 105556
+    },
+    "4-6": {
+      "seconds": 8047.4,
+      "meters": 168996
+    },
+    "4-7": {
+      "seconds": 5309.7,
+      "meters": 122122
+    },
+    "4-8": {
+      "seconds": 5795.1,
+      "meters": 115902
+    },
+    "4-9": {
+      "seconds": 18626.0,
+      "meters": 409772
+    },
+    "5-1": {
+      "seconds": 16934.9,
+      "meters": 372567
+    },
+    "5-2": {
+      "seconds": 9804.5,
+      "meters": 235307
+    },
+    "5-3": {
+      "seconds": 7879.2,
+      "meters": 165463
+    },
+    "5-4": {
+      "seconds": 4743.7,
+      "meters": 109104
+    },
+    "5-6": {
+      "seconds": 2740.1,
+      "meters": 60283
+    },
+    "5-7": {
+      "seconds": 8384.9,
+      "meters": 201237
+    },
+    "5-8": {
+      "seconds": 9468.4,
+      "meters": 198837
+    },
+    "5-9": {
+      "seconds": 22348.9,
+      "meters": 514024
+    },
+    "6-1": {
+      "seconds": 18657.3,
+      "meters": 429119
+    },
+    "6-2": {
+      "seconds": 14550.1,
+      "meters": 291003
+    },
+    "6-3": {
+      "seconds": 10150.7,
+      "meters": 223316
+    },
+    "6-4": {
+      "seconds": 7041.5,
+      "meters": 168996
+    },
+    "6-5": {
+      "seconds": 2775.7,
+      "meters": 58290
+    },
+    "6-7": {
+      "seconds": 13458.2,
+      "meters": 269165
+    },
+    "6-8": {
+      "seconds": 11423.4,
+      "meters": 251314
+    },
+    "6-9": {
+      "seconds": 23746.7,
+      "meters": 569920
+    },
+    "7-1": {
+      "seconds": 9840.7,
+      "meters": 236177
+    },
+    "7-2": {
+      "seconds": 6108.3,
+      "meters": 128274
+    },
+    "7-3": {
+      "seconds": 4569.7,
+      "meters": 105103
+    },
+    "7-4": {
+      "seconds": 6314.9,
+      "meters": 126297
+    },
+    "7-5": {
+      "seconds": 9147.1,
+      "meters": 201237
+    },
+    "7-6": {
+      "seconds": 10850.5,
+      "meters": 260412
+    },
+    "7-8": {
+      "seconds": 406.4,
+      "meters": 9347
+    },
+    "7-9": {
+      "seconds": 16189.8,
+      "meters": 323795
+    },
+    "8-1": {
+      "seconds": 11595.5,
+      "meters": 231910
+    },
+    "8-2": {
+      "seconds": 5528.5,
+      "meters": 121627
+    },
+    "8-3": {
+      "seconds": 3969.2,
+      "meters": 95260
+    },
+    "8-4": {
+      "seconds": 5519.1,
+      "meters": 115902
+    },
+    "8-5": {
+      "seconds": 8935.7,
+      "meters": 205521
+    },
+    "8-6": {
+      "seconds": 12565.7,
+      "meters": 251314
+    },
+    "8-7": {
+      "seconds": 439.4,
+      "meters": 9666
+    },
+    "8-9": {
+      "seconds": 15426.8,
+      "meters": 323963
+    },
+    "9-1": {
+      "seconds": 8205.6,
+      "meters": 172317
+    },
+    "9-2": {
+      "seconds": 11801.2,
+      "meters": 271427
+    },
+    "9-3": {
+      "seconds": 16548.6,
+      "meters": 330972
+    },
+    "9-4": {
+      "seconds": 18020.3,
+      "meters": 396446
+    },
+    "9-5": {
+      "seconds": 21417.7,
+      "meters": 514024
+    },
+    "9-6": {
+      "seconds": 26241.9,
+      "meters": 551080
+    },
+    "9-7": {
+      "seconds": 14078.0,
+      "meters": 323795
+    },
+    "9-8": {
+      "seconds": 16742.6,
+      "meters": 334852
+    }
+  },
+  "details": {
+    "7-1": {
+      "geometry": [
+        [
+          -112.14,
+          36.05
+        ],
+        [
+          -112.37875,
+          35.97245
+        ],
+        [
+          -112.6175,
+          35.89053
+        ],
+        [
+          -112.85625,
+          35.80054
+        ],
+        [
+          -113.095,
+          35.7
+        ],
+        [
+          -113.33375,
+          35.58804
+        ],
+        [
+          -113.5725,
+          35.46553
+        ],
+        [
+          -113.81125,
+          35.33495
+        ],
+        [
+          -114.05,
+          35.2
+        ]
+      ],
+      "edges": [
+        {
+          "seconds": 1227.8375,
+          "lat": 36.011224999999996,
+          "lon": -112.259375,
+          "road": "major",
+          "lighting": "yes"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.93149,
+          "lon": -112.498125,
+          "road": "major",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.845535,
+          "lon": -112.736875,
+          "road": "other",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.75027,
+          "lon": -112.97562500000001,
+          "road": "major",
+          "lighting": "yes"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.64402,
+          "lon": -113.21437499999999,
+          "road": "major",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.526785000000004,
+          "lon": -113.453125,
+          "road": "unknown",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.40024,
+          "lon": -113.69187500000001,
+          "road": "major",
+          "lighting": "yes"
+        },
+        {
+          "seconds": 1227.8375,
+          "lat": 35.267475000000005,
+          "lon": -113.93062499999999,
+          "road": "major",
+          "lighting": "unknown"
+        }
+      ],
+      "gap": 18
+    },
+    "1-9": {
+      "geometry": [
+        [
+          -114.05,
+          35.2
+        ],
+        [
+          -114.18625,
+          35.34995
+        ],
+        [
+          -114.3225,
+          35.49553
+        ],
+        [
+          -114.45875,
+          35.63304
+        ],
+        [
+          -114.595,
+          35.76
+        ],
+        [
+          -114.73125,
+          35.87554
+        ],
+        [
+          -114.8675,
+          35.98053
+        ],
+        [
+          -115.00375,
+          36.07745
+        ],
+        [
+          -115.14,
+          36.17
+        ]
+      ],
+      "edges": [
+        {
+          "seconds": 895.2375,
+          "lat": 35.274975,
+          "lon": -114.11812499999999,
+          "road": "major",
+          "lighting": "yes"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 35.422740000000005,
+          "lon": -114.25437500000001,
+          "road": "major",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 35.564285,
+          "lon": -114.390625,
+          "road": "other",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 35.69652,
+          "lon": -114.52687499999999,
+          "road": "major",
+          "lighting": "yes"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 35.817769999999996,
+          "lon": -114.66312500000001,
+          "road": "major",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 35.928035,
+          "lon": -114.799375,
+          "road": "unknown",
+          "lighting": "unknown"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 36.02899,
+          "lon": -114.935625,
+          "road": "major",
+          "lighting": "yes"
+        },
+        {
+          "seconds": 895.2375,
+          "lat": 36.123725,
+          "lon": -115.071875,
+          "road": "major",
+          "lighting": "unknown"
+        }
+      ],
+      "gap": 18
+    }
+  }
+}
