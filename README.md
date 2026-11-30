@@ -1,16 +1,18 @@
 # Road Trip Optimizer
 
+**Live Demo:** [https://road-trip-optimizer.pages.dev/](https://road-trip-optimizer.pages.dev/)
+
 Road Trip Optimizer helps travelers compare overnight stops on a Southwest road trip. A cheaper stay can leave a longer drive the next morning. A departure that fits one itinerary can put another on the road after dark. The app makes these trade-offs visible before you choose where to stay.
 
 ## The planning problem
 
 Choose 2–9 cities in order, select attractions and visit durations, and compare one to three overnight stays. The planner ranks eligible lodging combinations using your budget, drive-time limit, and night-driving preference. It accounts for Arizona and Nevada local clocks and shows which legs have enough road detail for a daylight estimate.
 
-The example trip runs from Grand Canyon Village through Kingman to Las Vegas. The real-data candidate uses the November 1, 2026 OpenStreetMap snapshot and a locally built OSRM graph. It contains nine city reference points, 72 directed routes, 506 lodging records, and 391 attraction records. The Las Vegas traveler area includes the Strip and the mapped Treasure Island Hotel and Casino. Enter your own one-night lodging totals. You can select an OpenStreetMap listing or enter the name of a hotel you found independently.
+The example trip runs from Grand Canyon Village through Kingman to Las Vegas. The production dataset uses the November 1, 2026 OpenStreetMap snapshot and a locally built OSRM graph. It contains nine city reference points, 72 directed routes, 506 lodging records, and 391 attraction records. The Las Vegas traveler area includes the Strip and the mapped Treasure Island Hotel and Casino. Enter your own one-night lodging totals. You can select an OpenStreetMap listing or enter the name of a hotel you found independently.
 
-## Product preview
+## Live product
 
-The release candidate uses the dated OpenStreetMap catalog and locally generated OSRM route geometry. A Cloudflare Pages preview is approved for review. Production launch is pending owner approval.
+The production app uses the dated OpenStreetMap catalog and locally generated OSRM route geometry. It is deployed on Cloudflare Pages from the public GitHub repository.
 
 ![Desktop view of the real Grand Canyon Village, Kingman, and Las Vegas route](docs/screenshots/demo-desktop.png)
 
@@ -76,7 +78,7 @@ The audit also identified a data coverage limitation around the Las Vegas Strip.
 ### Development history and trade-offs
 
 1. **Research prototype.** Built and audited the SQLite intake, matching experiments, route matrix, and local V5 planner.
-2. **Release candidate.** Retained Python and SQLite as reference implementations, moved interactive calculation to a browser Web Worker, and substituted a reproducible synthetic export for the private data. The static architecture avoids a planner backend and keeps user-entered trip settings in the browser. Using synthetic scenarios limits what the demo can claim about real destinations.
+2. **Public release foundation.** Retained Python and SQLite as reference implementations, moved interactive calculation to a browser Web Worker, and separated reproducible synthetic test fixtures from the private data. The static architecture avoids a planner backend and keeps user-entered trip settings in the browser. Synthetic scenarios remain test-only and do not support claims about real destinations.
 3. **Visual and portfolio QA.** Scoped the schematic SVG styles to preserve Leaflet’s attribution and overlay layout. Checked the street map on desktop and narrow mobile viewports and retained a deterministic visual regression test. The schematic stays useful if the optional map fails.
 4. **Geographic restoration.** Built a separate dated OSM pipeline, added city search coverage for the Las Vegas Strip, and made user-entered hotels work without assigning a location.
 
@@ -132,7 +134,7 @@ The browser harness uses a temporary profile and local tile fixtures. Omit `--da
 
 ## Deployment
 
-For the approved preview, set the Cloudflare Pages framework preset to **None**, the build command to `python3 -B tests/verify_release.py`, and the output directory to `web`. Use the preview checks to confirm headers, browser behavior, data downloads, and attribution before approving production. [GitHub and Cloudflare checklist](docs/publishing.md)
+The production Cloudflare Pages project uses framework preset **None**, build command `python3 -B tests/verify_release.py`, output directory `web`, and `main` as the production branch. [GitHub and Cloudflare release notes](docs/publishing.md)
 
 ## License
 

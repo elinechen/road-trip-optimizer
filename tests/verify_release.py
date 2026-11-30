@@ -219,8 +219,8 @@ def main():
     check("unsafe-inline" not in headers and "unsafe-eval" not in headers, "Unexpected CSP override")
     verify_data()
     manifest = {
-        "schema_version": 2, "status": "preview_approved", "production_launch": "pending_owner_approval",
-        "data": "odbl_preview_distribution_approved",
+        "schema_version": 2, "status": "production_live", "production_launch": "approved_and_deployed",
+        "data": "odbl_production_distribution_approved",
         "project_license": {"file": "LICENSE", "license": "MIT", "status": "approved",
                             "copyright": "Copyright (c) 2026 Eline Chen"},
         "production_data": {"file": "web/data/dataset.json", "source": "OpenStreetMap",

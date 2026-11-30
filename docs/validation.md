@@ -1,4 +1,4 @@
-# Release candidate validation
+# Release validation
 
 The Phase 1 suite was rerun against a privately remediated V5 copy. The original source and SQLite snapshots were preserved. The suite used mocked third-party integration responses and blocked live map traffic.
 
@@ -22,7 +22,7 @@ A separate local check in headed Chrome used live OpenStreetMap tiles at all thr
 
 The verifier checks the repository and Pages asset lists, SHA-256 digests, data field whitelist, relative documentation links, security headers, and Leaflet’s upstream hashes. The browser app uses no registry-installed runtime dependencies. The Python reference uses the standard library.
 
-Cloudflare preview responses, native Safari, and physical mobile devices remain release-preview checks. Playwright Firefox is covered below. The offline outline works if optional map assets or tiles fail after the site loads. First-time access requires the site and its data asset.
+Cloudflare production smoke tests covered HTTPS, security headers, content types, the dataset checksum, attribution, Worker execution, itinerary comparison, real road geometry, map markers, and offline fallback. Native Safari and physical mobile devices remain **NOT TESTED**. Playwright Firefox is covered below. The offline outline works if optional map assets or tiles fail after the site loads. First-time access requires the site and its data asset.
 
 ## Phase 3B product QA and publication hold
 
@@ -42,7 +42,7 @@ The November 1, 2026 package contains 506 lodging records and 391 attractions. T
 
 The Python reference and JavaScript planner agree on 251 real-data scenarios, including 216 cases covering every ordered pair and all three driving preferences. The 35 shared synthetic scenarios also agree. Chrome and Playwright Firefox each passed 24 real-data product checks. Both independently exercised every direction through the form and checked exact Leaflet geometry. The viewport matrix covers 1920, 1440, 1280, 768, 430, 390, 375, and 320 CSS px. Headed Chrome showed the default route over live OpenStreetMap tiles at 1440 and 390 px. The automation verified that city markers remain clear of the zoom controls and attribution at the initial fit and after resize.
 
-Safari 18.6, physical mobile devices, and the Cloudflare-hosted preview are **NOT TESTED**. Safari WebDriver requires its remote automation setting. These checks were outside the Phase 3C test scope.
+Safari 18.6 and physical mobile devices are **NOT TESTED**. Safari WebDriver did not establish an automation session during the release smoke attempt. These checks remain outside the verified release scope.
 
 The geographic JSON is 7,535,738 bytes and compresses to 1,865,278 bytes with gzip in the local benchmark. The warmed Node.js median was approximately 8.4 ms for the default trip and 63 ms for a nine-city, three-night comparison with 56 candidates. Phase 4A stages that exact approved JSON, its ODbL notice, and its provenance in `web/data/`. Raw build artifacts and private QA evidence remain outside the deployment. [Geographic pipeline](geographic-pipeline.md) · [Data licensing assessment](data-licensing.md)
 

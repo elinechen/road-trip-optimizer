@@ -10,7 +10,7 @@
     "source": "OpenStreetMap",
     "license": "ODbL-1.0",
     "use": "Optional online basemap and locally generated versioned geographic catalog and routes",
-    "distribution": "Basemap attribution appears in the app. The full machine-readable derivative, notice, and provenance are available in the approved Pages preview under ODbL 1.0.",
+    "distribution": "Basemap attribution appears in the app. The full machine-readable derivative, notice, and provenance are available in the production Pages deployment under ODbL 1.0.",
     "artifact": "web/data/dataset.json",
     "notice": "web/data/NOTICE.txt",
     "provenance": "web/data/provenance.json",
