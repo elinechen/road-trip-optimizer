@@ -22,7 +22,7 @@ DEPLOY = {
     "web/_headers", "web/app.mjs", "web/index.html", "web/map.mjs",
     "web/planner.mjs", "web/style.css", "web/vendor/LEAFLET-LICENSE.txt", "web/vendor/leaflet.css",
     "web/vendor/leaflet.js", "web/worker.mjs", "web/data/dataset.json",
-    "web/data/NOTICE.txt", "web/data/provenance.json",
+    "web/data/NOTICE.txt", "web/data/provenance.json", "web/og-cover.jpg",
 }
 SCREENSHOTS = {"docs/screenshots/demo-desktop.png", "docs/screenshots/demo-mobile.png"}
 UPSTREAM = {
@@ -190,7 +190,7 @@ def main():
           f"Path whitelist mismatch. Missing {sorted(required-files)}. Extra {sorted(files-expected)}.")
     for rel, upstream in UPSTREAM.items():
         check(digest(rel) == upstream, f"Upstream Leaflet hash mismatch for {rel}")
-    for rel in sorted(files - VERIFY_ONLY - SCREENSHOTS - {MANIFEST}):
+    for rel in sorted(files - VERIFY_ONLY - SCREENSHOTS - {MANIFEST, "web/og-cover.jpg"}):
         body = (ROOT / rel).read_text(encoding="utf-8")
         check(not SECRET_MARKER.search(body), f"Sensitive pattern in {rel}")
         if rel.endswith(".md"):
@@ -204,6 +204,8 @@ def main():
     for rel in SCREENSHOTS:
         image = (ROOT / rel).read_bytes()
         check(image.startswith(b"\x89PNG\r\n\x1a\n") and image[12:16] == b"IHDR", f"Invalid image: {rel}")
+
+    check((ROOT / "web/og-cover.jpg").read_bytes().startswith(b"\xff\xd8\xff"), "Invalid image: web/og-cover.jpg")
 
     for rel in ("web/app.mjs", "web/map.mjs", "web/worker.mjs", "web/planner.mjs"):
         body = (ROOT / rel).read_text()
