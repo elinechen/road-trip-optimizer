@@ -27,7 +27,7 @@ const headers = Object.fromEntries((await readFile(join(root, '_headers'), 'utf8
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ...['app', 'map', 'planner', 'worker'].map(name => ['/' + name + '.mjs', [name + '.mjs', 'text/javascript']]),
-  ['/style.css', ['style.css', 'text/css']], ['/data/dataset.json', [null, 'application/json']],
+  ['/style.css', ['style.css', 'text/css']], ['/logo.svg', ['logo.svg', 'image/svg+xml']], ['/data/dataset.json', [null, 'application/json']],
   ['/vendor/leaflet.css', ['vendor/leaflet.css', 'text/css']], ['/vendor/leaflet.js', ['vendor/leaflet.js', 'text/javascript']]
 ]);
 // Serve a tiny local fixture so the attribution stays visible after tiles load.

@@ -23,6 +23,7 @@ DEPLOY = {
     "web/planner.mjs", "web/style.css", "web/vendor/LEAFLET-LICENSE.txt", "web/vendor/leaflet.css",
     "web/vendor/leaflet.js", "web/worker.mjs", "web/data/dataset.json",
     "web/data/NOTICE.txt", "web/data/provenance.json", "web/og-cover.jpg",
+    "web/logo.svg",
 }
 SCREENSHOTS = {"docs/screenshots/demo-desktop.png", "docs/screenshots/demo-mobile.png"}
 UPSTREAM = {

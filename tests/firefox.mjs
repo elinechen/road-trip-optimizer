@@ -17,7 +17,7 @@ const hook = chromeTests.match(/Page\.addScriptToEvaluateOnNewDocument'[^\x60]*\
 const types = new Map([
   ['/', ['index.html', 'text/html']], ['/app.mjs', ['app.mjs', 'text/javascript']],
   ['/map.mjs', ['map.mjs', 'text/javascript']], ['/worker.mjs', ['worker.mjs', 'text/javascript']],
-  ['/planner.mjs', ['planner.mjs', 'text/javascript']], ['/style.css', ['style.css', 'text/css']],
+  ['/planner.mjs', ['planner.mjs', 'text/javascript']], ['/style.css', ['style.css', 'text/css']], ['/logo.svg', ['logo.svg', 'image/svg+xml']],
   ['/vendor/leaflet.js', ['vendor/leaflet.js', 'text/javascript']],
   ['/vendor/leaflet.css', ['vendor/leaflet.css', 'text/css']], ['/data/dataset.json', [null, 'application/json']]
 ]);

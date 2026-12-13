@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Road Trip Optimizer</title>
+  <rect width="32" height="32" rx="7" fill="#13775b"/>
+  <path d="M8 8.5 12.5 23 22.5 21.5 23.5 9" fill="none" stroke="#e5ede5" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#e5ede5">
+    <circle cx="8" cy="8.5" r="3.5"/>
+    <circle cx="12.5" cy="23" r="3.5"/>
+    <circle cx="23.5" cy="9" r="4.75"/>
+  </g>
+  <circle cx="23.5" cy="9" r="1.9" fill="#13775b"/>
+</svg>
