@@ -16,31 +16,60 @@
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
-<body>
+<body data-view="plan">
+  <a class="skip-link" href="#main">Skip to trip planner</a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="brand" href="#main"><img src="./logo.svg" alt="" width="24" height="24">Road Trip Optimizer</a>
-      <a class="guide-link" href="#data">Data &amp; methods</a>
+      <a class="brand" href="#main"><img src="./logo.svg" alt="" width="28" height="28">Road Trip Optimizer</a>
+      <p class="data-label"><strong id="dataKind">Geographic snapshot</strong> <span>9 cities · Up to 3 nights</span></p>
+      <nav aria-label="Primary">
+        <a href="#method">How it works</a>
+        <a class="nav-wide" href="https://github.com/elinechen/road-trip-optimizer">GitHub</a>
+      </nav>
+    </div>
+    <div class="shell tripbar">
+      <div class="trip-title">
+        <h1 id="title">Choose the right overnight stop.</h1>
+        <p id="tripFacts">Compare lodging cost, driving time, and daylight for each way to split a Southwest road trip.</p>
+      </div>
     </div>
   </header>
+  <div class="viewbar">
+    <div class="shell">
+    <div class="views" role="group" aria-label="Trip views">
+      <button type="button" data-go="plan" aria-current="page">Plan</button>
+      <button type="button" data-go="compare">Compare</button>
+      <button type="button" data-go="journey">Journey</button>
+    </div>
+    </div>
+  </div>
   <main id="main" class="shell">
-    <section class="intro" aria-labelledby="title">
-      <div>
-        <h1 id="title">Plan a Southwest road trip.</h1>
-        <p>Compare overnight stops by lodging cost, driving time, and daylight preferences.</p>
-      </div>
-      <p class="data-label"><strong id="dataKind">Geographic snapshot</strong> <span>9 cities · Up to 3 nights</span></p>
-    </section>
-
     <div class="workspace">
-      <aside class="panel controls" aria-labelledby="controls-title">
-        <h2 id="controls-title">Trip settings</h2>
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title" class="sr-only">Plan your trip</h2>
         <form id="form">
           <div class="form-fields" role="region" aria-label="Trip settings fields" tabindex="0">
+            <div id="exampleOffer" class="example-offer" hidden>
+              <p><strong>First time here?</strong> See a worked trip with real roads and illustrative prices.</p>
+              <button id="example" type="button" class="quiet">Try an example trip</button>
+            </div>
             <details class="step" open>
-              <summary>Route &amp; schedule</summary>
-              <div id="route" class="stack"></div>
+              <summary>Your route</summary>
+              <div id="route" class="spine"></div>
               <button type="button" class="quiet add" id="add" disabled>+ Add a stop</button>
+            </details>
+            <details class="step" open>
+              <summary>Where you could sleep</summary>
+              <div class="fields">
+                <label>Nights <select id="nights"><option>1</option><option>2</option><option>3</option></select></label>
+                <label>Total lodging budget (USD) <input id="budget" type="number" min="0" max="100000" step=".01" value="150" required></label>
+                <label class="wide" hidden>Price source <select id="price_source"><option value="demo">Fictional demo prices</option><option value="manual">Enter my own prices</option></select></label>
+              </div>
+              <p class="hint">Check the towns where you could stay, then enter a one-night total for each.</p>
+              <div id="offers" class="spine offers"></div>
+            </details>
+            <details class="step" open>
+              <summary>When you leave</summary>
               <div class="fields">
                 <label class="wide">Travel date <input id="date" type="date" value="2027-02-15" min="2000-01-01" max="2100-12-31" required></label>
                 <label>Start time <input id="start" type="time" value="14:00" required></label>
@@ -49,7 +78,7 @@
               <p class="hint">Times use each departure city’s local clock. City order stays fixed.</p>
             </details>
             <details class="step">
-              <summary>Attractions <span id="visitCount" class="quiet-text"></span></summary>
+              <summary>Stops along the way <span id="visitCount" class="quiet-text"></span></summary>
               <div class="fields">
                 <label>Search <input id="search" type="search" placeholder="Attraction name"></label>
                 <label>Type <select id="kind"><option value="">All types</option></select></label>
@@ -59,16 +88,7 @@
               <label>Local transfer and break buffer (min) <input id="buffer" type="number" value="60" min="0" max="360" required></label>
             </details>
             <details class="step">
-              <summary>Lodging &amp; budget</summary>
-              <div class="fields">
-                <label>Nights <select id="nights"><option>1</option><option>2</option><option>3</option></select></label>
-                <label>Budget (USD) <input id="budget" type="number" min="0" max="100000" step=".01" value="150" required></label>
-                <label class="wide" hidden>Price source <select id="price_source"><option value="demo">Fictional demo prices</option><option value="manual">Enter my own prices</option></select></label>
-              </div>
-              <div id="offers" class="stack"></div>
-            </details>
-            <details class="step">
-              <summary>Driving &amp; ranking</summary>
+              <summary>Driving preferences and ranking</summary>
               <div class="stack">
                 <label>Night driving preference
                   <select id="mode">
@@ -92,10 +112,18 @@
         </form>
       </aside>
 
-      <div class="output">
-        <section class="panel map-panel" aria-labelledby="map-heading">
+        <section id="resultSection" aria-labelledby="results-heading">
+          <h2 id="results-heading" class="sr-only">Compare overnight plans</h2>
+          <div id="exampleNotice" class="example-notice" hidden>
+            <p><strong>Example trip.</strong> Illustrative prices, not live hotel rates.</p>
+            <button id="exampleExit" type="button" class="quiet">Use my own prices</button>
+          </div>
+          <div id="results" aria-live="polite"><p class="panel hint">Choose your route and compare itineraries.</p></div>
+          <p id="resultProvenance" class="hint results-note">Travel times and daylight are planning estimates.</p>
+        </section>
+        <section class="map-panel" aria-labelledby="map-heading">
           <div class="map-heading">
-            <div><h2 id="map-heading">Route map</h2><p id="routeTitle" class="route-title"></p></div>
+            <div><h2 id="map-heading">Your route</h2><p id="routeTitle" class="route-title"></p></div>
             <button id="liveToggle" type="button" class="quiet" aria-pressed="false" disabled>Show street map</button>
           </div>
           <div id="outlineWrap" class="map-frame">
@@ -107,23 +135,57 @@
             </div>
           </div>
           <div id="liveMap" class="map-frame live-map" hidden aria-label="Interactive street map"></div>
+          <ul class="legend" aria-label="Map legend">
+            <li><i class="key key-road"></i><span id="legendRoad">Road geometry</span></li>
+            <li><i class="key key-gap"></i>City-to-city connector</li>
+            <li><i class="key key-stop">1</i>Route city</li>
+            <li><i class="key key-dark"></i>After dark</li>
+            <li><i class="key key-night"></i>Overnight stop</li>
+            <li><i class="key key-visit"></i>Attraction</li>
+            <li><i class="key key-lodging"></i>Lodging listing</li>
+          </ul>
           <div class="map-caption"><span id="mapStatus" role="status">Offline route outline</span><span id="dataCaption">City reference points</span></div>
+          <p class="map-links">Show street map loads tiles from OpenStreetMap servers, which receive the area you view.</p>
           <div id="maplinks" class="map-links"></div>
           <p id="routeCredit" class="map-links" hidden>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="./data/dataset.json" download>Download data</a> · <a href="./data/provenance.json">Provenance</a> · <a href="./data/NOTICE.txt">Notice</a></p>
         </section>
-        <section id="resultSection" aria-labelledby="results-heading">
-          <h2 id="results-heading">Itinerary comparison</h2>
-          <p id="resultProvenance" class="hint results-note">Travel times and daylight are planning estimates.</p>
-          <div id="results" aria-live="polite"><p class="panel hint">Choose your route and compare itineraries.</p></div>
-        </section>
-      </div>
     </div>
 
-    <details class="panel data-details" id="data">
-      <summary>Data &amp; methods</summary>
-      <p>Geographic data and lodging provenance appear when the snapshot loads.</p>
-      <p>Route inputs and comparisons stay in this browser session. The optional street map uses tiles from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Daylight calculations use <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA GML solar equations</a>.</p>
-    </details>
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <div class="method-head">
+        <h2 id="method-heading">How it works</h2>
+        <p>The planner keeps your city order, tries every overnight combination, and ranks the plans that fit your limits. It runs in your browser.</p>
+      </div>
+      <details class="method-more">
+        <summary>Ranking method, data, limitations and licensing</summary>
+      <div class="method-grid">
+        <article>
+          <h3>Optimization method</h3>
+          <p>Plans must fit the lodging budget and daily driving limit. Daylight-only mode also excludes modeled driving after dark. Eligible plans rank by driving preference first, then by decision score.</p>
+          <p>The decision score adds lodging dollars to the weights you set for later driving and night review. Lower ranks higher. It is not a price or a saving.</p>
+        </article>
+        <article>
+          <h3>Data engineering</h3>
+          <p>A Python ETL builds a dated OpenStreetMap and OSRM package with field allowlists and GIS checks. A Python and SQLite reference pipeline shares regression cases with the browser Web Worker.</p>
+          <p><a href="https://github.com/elinechen/road-trip-optimizer/blob/main/docs/geographic-pipeline.md">Geographic pipeline</a> · <a href="https://github.com/elinechen/road-trip-optimizer/blob/main/docs/validation.md">Validation</a></p>
+        </article>
+        <article>
+          <h3>Limitations</h3>
+          <p>Drive times and daylight are planning estimates. Traffic, live prices, availability, current road lighting, and road safety are outside this model.</p>
+        </article>
+        <article>
+          <h3>Source and licensing</h3>
+          <p>Code is MIT licensed. The geographic dataset is available under ODbL 1.0.</p>
+          <p><a href="https://github.com/elinechen/road-trip-optimizer">GitHub repository</a> · <a href="https://github.com/elinechen/road-trip-optimizer/blob/main/docs/data-licensing.md">Data licensing</a> · <a href="https://github.com/elinechen/road-trip-optimizer/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
+        </article>
+      </div>
+      </details>
+      <details class="data-details" id="data">
+        <summary>Data provenance</summary>
+        <p>Geographic data and lodging provenance appear when the snapshot loads.</p>
+        <p>Route inputs and comparisons stay in this browser session. The optional street map uses tiles from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Daylight calculations use <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA GML solar equations</a>.</p>
+      </details>
+    </section>
   </main>
   <footer class="shell page-footer">Road Trip Optimizer <span>Southwest portfolio demo</span></footer>
 </body>

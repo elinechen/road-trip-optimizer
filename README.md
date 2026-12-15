@@ -8,18 +8,38 @@ Road Trip Optimizer helps travelers compare overnight stops on a Southwest road 
 
 Choose 2–9 cities in order, select attractions and visit durations, and compare one to three overnight stays. The planner ranks eligible lodging combinations using your budget, drive-time limit, and night-driving preference. It accounts for Arizona and Nevada local clocks and shows which legs have enough road detail for a daylight estimate.
 
-The example trip runs from Grand Canyon Village through Kingman to Las Vegas. The production dataset uses the November 1, 2026 OpenStreetMap snapshot and a locally built OSRM graph. It contains nine city reference points, 72 directed routes, 506 lodging records, and 391 attraction records. The Las Vegas traveler area includes the Strip and the mapped Treasure Island Hotel and Casino. Enter your own one-night lodging totals. You can select an OpenStreetMap listing or enter the name of a hotel you found independently.
+The production dataset uses the November 1, 2026 OpenStreetMap snapshot and a locally built OSRM graph. It contains nine city reference points, 72 directed routes, 506 lodging records, and 391 attraction records. The Las Vegas traveler area includes the Strip and the mapped Treasure Island Hotel and Casino. Enter your own one-night lodging totals. You can select an OpenStreetMap listing or enter the name of a hotel you found independently.
 
 ## Live product
 
-The production app uses the dated OpenStreetMap catalog and locally generated OSRM route geometry. It is deployed on Cloudflare Pages from the public GitHub repository.
+The production app uses the dated OpenStreetMap catalog and locally generated OSRM route geometry. It is deployed on Cloudflare Pages from the public GitHub repository. The screens and features below describe V2.0.
 
-![Desktop view of the real Grand Canyon Village, Kingman, and Las Vegas route](docs/screenshots/demo-desktop.png)
+![Compare view: the recommended overnight town beside the route map, with other plans in rank order](docs/screenshots/demo-desktop.png)
+
+The interface has three views of one trip:
+
+- **Plan:** route, towns where you could sleep, one-night prices, departure time, and driving preferences.
+- **Compare:** the Distance Sign names the recommended overnight town, its estimated arrival, its lodging total, and modeled driving after dark. Every plan follows in rank order.
+- **Journey:** one plan as a day-by-day timeline with the Evening Clock, which sets each drive against sunset.
+
+![Journey view: the Evening Clock and timed steps for one plan](docs/screenshots/demo-journey.png)
+
+Ranking is daylight aware: your night-driving preference decides which plans qualify and how they are ordered. Arrival times are estimates from modeled drive time, not predictions of actual arrival. Map data in the screenshots is © OpenStreetMap contributors, available under the ODbL.
+
+### Example trip
+
+**Try an example trip** loads Grand Canyon Village, Williams, Kingman, and Las Vegas, leaving on October 15, 2027 at 3:00 PM with a $150 lodging budget. The prices are illustrative, not live hotel rates.
+
+| Overnight | Illustrative price | Estimated arrival | Modeled driving after dark | Result |
+|---|---:|---|---|---|
+| Williams | $119 | 4:23 PM MST | None | Recommended |
+| Kingman | $84 | 6:21 PM MST | 20–21 min | Eligible, review |
+| Las Vegas | $164 | 8:29 PM PDT | 148–149 min | Over budget |
 
 <details>
-<summary>Mobile view</summary>
+<summary>Phone view</summary>
 
-![Mobile view of the real route and itinerary comparison](docs/screenshots/demo-mobile.png)
+![Phone view of the comparison](docs/screenshots/demo-mobile.png)
 
 </details>
 
@@ -89,7 +109,7 @@ The audit also identified a data coverage limitation around the Las Vegas Strip.
 3. Split each leg’s elapsed driving time at midnight in its **origin city’s time zone**. Aggregate the portions by `YYYY-MM-DD` across all legs. For example, a drive that starts in Nevada at 10:45 p.m. contributes its first 75 minutes to that Nevada date even if it reaches Arizona after midnight. The next leg uses its own origin time zone.
 4. Skip just the affected lodging combination when its resume time falls in a DST gap or repeated hour. An invalid first departure requires changing the departure time. A missing route produces a data error.
 5. Filter by lodging budget and daily driving limit. Daylight-only mode requires segment detail and accepts an itinerary only when the model estimates no driving after dark. Major-road mode can return an option whose modeled night driving needs review. Flexible mode allows driving at any time.
-6. Rank eligible options by preference status, then decision score, then the city-ID key as a stable tiebreaker.
+6. Rank eligible options by preference status, then decision score, then the city-ID key as a stable tiebreaker. Scores are compared after rounding to six decimal places so the Python and JavaScript implementations order them the same way. That is a numeric convention, not a measure of real-world accuracy.
 
 The score adds lodging in dollars, elapsed driving after the first stay multiplied by the hourly weight, and the review duration multiplied by the per-minute weight in major-road mode. The budget check uses lodging cents. The score describes weighted preferences.
 
@@ -106,6 +126,13 @@ Daylight is estimated from NOAA GML solar equations at segment midpoints. Night 
 
 The catalog contains OpenStreetMap place names and coordinates from the pinned extract. OSRM models distance and drive time on that same dated road network. Exact catalog coverage depends on contributors’ tagging and the configured search areas. Missing road lighting is shown as unknown. Daylight and default visit durations are estimates. Lodging totals, custom hotel names, and visit overrides are user inputs. A custom hotel without coordinates appears only in the itinerary.
 
+### Known limitations
+
+- The offline route map is a schematic with a scale bar. It has no terrain, state boundaries, or base roads.
+- Automated checks ran in Chrome. The owner reported completing a manual Safari checklist. Firefox and physical phones have not been tested with this version, and screen reader output has not been confirmed.
+- A comparison of 56 plans can block a slow phone for slightly more than 50 ms.
+- At smaller window sizes, some candidate plans need scrolling.
+
 The planner helps compare itineraries. Check providers for current prices and use a navigation service for directions, current traffic, and road conditions. The planner provides no road safety rating.
 
 The optional base map shows OpenStreetMap attribution. The geographic package carries ODbL provenance. Private research data, archived FOSSGIS outputs, and commercial supplier records are excluded. [Data licensing assessment](docs/data-licensing.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
@@ -113,6 +140,8 @@ The optional base map shows OpenStreetMap attribution. The geographic package ca
 ## Test results
 
 The isolated V5 regression suite improved from 29/33 to 33/33. Shared tests cover score parity, time zones, DST, lodging input, road coverage, and data failures. Browser automation checks computed marker alignment, route shape, interaction, viewport layout, and offline fallback. [Validation scope and results](docs/validation.md)
+
+For V2.0, Chrome passed 35 synthetic and 24 real-data browser checks, and 28 contract and client tests passed. Run the latter with `node --test tests/contract.test.mjs tests/client.test.mjs`.
 
 ## Local development
 

@@ -20,6 +20,6 @@ Topics are `road-trip`, `itinerary-planner`, `data-engineering`, `decision-scien
 
 The free Pages project uses `main` as its production branch and `preview` for preview builds. Its framework preset is **None**, build command is `python3 -B tests/verify_release.py`, and output directory is `web`. The live site is [https://road-trip-optimizer.pages.dev/](https://road-trip-optimizer.pages.dev/).
 
-For a production release, check HTTPS, CSP, content types, OpenStreetMap attribution, downloadable dataset, notice and provenance, the Web Worker, one itinerary comparison, real road geometry, and the map fallback. Compare the downloaded dataset SHA-256 with the release manifest. Native Safari and physical devices remain **NOT TESTED**.
+For a production release, check HTTPS, CSP, content types, OpenStreetMap attribution, downloadable dataset, notice and provenance, the Web Worker, one itinerary comparison, real road geometry, and the map fallback. Compare the downloaded dataset SHA-256 with the release manifest. Current manual and device coverage is listed in [release validation](validation.md).
 
 [Cloudflare GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) · [Cloudflare branch deployment controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/)

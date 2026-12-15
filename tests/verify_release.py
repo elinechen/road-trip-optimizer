@@ -16,16 +16,16 @@ REPOSITORY = {
     "docs/publishing.md", "docs/geographic-pipeline.md", "docs/validation.md", "python/etl.py", "python/matching.py",
     "python/preview.py", "python/reference.py", "python/schedule.py", "sql/schema.sql",
     "geo/sources.json", "geo/tasks.py", "geo/model.py", "geo/build.py", "geo/validate.py", "geo/wait_inputs.py", "tests/test_geo.py",
-    "tests/fixtures/synthetic-dataset.json", "tests/measure-pack.mjs", "tests/real_parity.py", "tests/firefox.mjs", "tests/browser.mjs", "tests/product-browser-cases.mjs", "tests/parity-runner.mjs", "tests/test_parity.py", "tests/verify_release.py",
+    "tests/fixtures/synthetic-dataset.json", "tests/contract.test.mjs", "tests/client.test.mjs", "tests/measure-pack.mjs", "tests/real_parity.py", "tests/firefox.mjs", "tests/browser.mjs", "tests/product-browser-cases.mjs", "tests/parity-runner.mjs", "tests/test_parity.py", "tests/verify_release.py",
 }
 DEPLOY = {
     "web/_headers", "web/app.mjs", "web/index.html", "web/map.mjs",
-    "web/planner.mjs", "web/style.css", "web/vendor/LEAFLET-LICENSE.txt", "web/vendor/leaflet.css",
+    "web/planner.mjs", "web/rules.mjs", "web/client.mjs", "web/evening.mjs", "web/format.mjs", "web/style.css", "web/vendor/LEAFLET-LICENSE.txt", "web/vendor/leaflet.css",
     "web/vendor/leaflet.js", "web/worker.mjs", "web/data/dataset.json",
     "web/data/NOTICE.txt", "web/data/provenance.json", "web/og-cover.jpg",
     "web/logo.svg",
 }
-SCREENSHOTS = {"docs/screenshots/demo-desktop.png", "docs/screenshots/demo-mobile.png"}
+SCREENSHOTS = {"docs/screenshots/demo-desktop.png", "docs/screenshots/demo-journey.png", "docs/screenshots/demo-mobile.png"}
 UPSTREAM = {
     "web/vendor/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
     "web/vendor/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
@@ -208,7 +208,9 @@ def main():
 
     check((ROOT / "web/og-cover.jpg").read_bytes().startswith(b"\xff\xd8\xff"), "Invalid image: web/og-cover.jpg")
 
-    for rel in ("web/app.mjs", "web/map.mjs", "web/worker.mjs", "web/planner.mjs"):
+    for rel in ("web/app.mjs", "web/client.mjs", "web/evening.mjs", "web/format.mjs", "web/map.mjs", "web/rules.mjs"):
+        check("planner.mjs" not in (ROOT / rel).read_text(), f"Planner imported outside the Worker: {rel}")
+    for rel in ("web/app.mjs", "web/client.mjs", "web/evening.mjs", "web/format.mjs", "web/map.mjs", "web/worker.mjs", "web/planner.mjs", "web/rules.mjs"):
         body = (ROOT / rel).read_text()
         check(not re.search(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval)\b", body), f"Unexpected HTML sink in {rel}")
         body = body.replace("https://gml.noaa.gov/grad/solcalc/solareqns.PDF", "")

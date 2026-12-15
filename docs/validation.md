@@ -49,3 +49,29 @@ The geographic JSON is 7,535,738 bytes and compresses to 1,865,278 bytes with gz
 ## Phase 4A release preparation
 
 The production verifier pins the Phase 3C dataset SHA-256 and validates the deployed file rather than a private source path. It also checks the production schema, field allowlist, source date, ODbL notice, provenance, catalog counts, 72-route coverage, geometry shape, and segment-time reconciliation. The release manifest lists all three data artifacts in the exact Cloudflare Pages surface. Existing Phase 3C functional, visual, GIS, and parity evidence remains authoritative for unchanged planner behavior.
+
+## Planner contract V2 (local, not released)
+
+The planner result gains additive fields: `contract`, `ranked`, `unranked`, `lights`, `sun`, each option's `rank` and `reasons`, each leg's `light`, and each rejected option's `code`. Every V1 field keeps its value. Removing the new fields reproduces the previous output byte for byte in JavaScript and Python on 706 production-data scenarios. The 251 real-data parity cases now also compare the V2 fields. Options rank by driving preference, then by the score rounded to millionths of a dollar, then by option key, and both implementations must produce the same order.
+
+Run the contract checks with:
+
+```sh
+node --test tests/contract.test.mjs
+python3 -B tests/test_parity.py
+```
+
+The contract tests check that day, night, and unassessed time add up to each leg, that night time matches `road_night`, and that the estimate stays within `night_bounds`. They also check ranking and reasons, missing route detail, DST rejections, and that sunrise and sunset inside an edge match that edge's solar window.
+
+## V2.0 release candidate
+
+Chrome passed 35 synthetic and 24 real-data browser checks. The contract and client tests passed 28/28. Additional local Chrome checks covered the Plan, Compare, and Journey views, selecting the fifth and last of 56 plans, a comparison with no eligible plan, timeout and dataset recovery, keyboard focus under the sticky phone tabs, reduced motion, one to three nights, and reflow at CSS viewport sizes equivalent to 200% and 400% zoom. Layouts were measured at 1440, 1024, 768, 390, and 320 CSS px.
+
+First-load code is 38,589 bytes with Brotli against a 40,000 byte budget. With CPU throttled 4x at 390 px, a 56-plan comparison showed main-thread tasks of about 56 to 69 ms.
+
+Manual checks reported by the owner:
+
+- Safari: the manual acceptance checklist was reported complete. The Safari version and device were not recorded, and this was not an automated run.
+- VoiceOver: it was started successfully on macOS. No result for how the site is read has been reported, so screen reader support is **NOT CONFIRMED**.
+
+Firefox and physical devices are **NOT TESTED** for V2.0. Earlier Firefox notes above apply to earlier versions only.

@@ -31,7 +31,7 @@ def run(data):
     actual = browser(data, suite.values())
     checks.assertEqual(len(suite), len(actual))
     for (name, scenario), result in zip(suite.items(), actual):
-        checks.compare(python_result(data, scenario), result, name)
+        checks.compare_results(python_result(data, scenario), result, name)
     return {"snapshot": data["snapshot"], "shared_cases": len(shared),
             "directed_route_preference_cases": len(all_modes), "matched": len(suite)}
 

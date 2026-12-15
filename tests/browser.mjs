@@ -26,7 +26,7 @@ const headers = Object.fromEntries((await readFile(join(root, '_headers'), 'utf8
   }));
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
-  ...['app', 'map', 'planner', 'worker'].map(name => ['/' + name + '.mjs', [name + '.mjs', 'text/javascript']]),
+  ...['app', 'client', 'evening', 'format', 'map', 'planner', 'rules', 'worker'].map(name => ['/' + name + '.mjs', [name + '.mjs', 'text/javascript']]),
   ['/style.css', ['style.css', 'text/css']], ['/logo.svg', ['logo.svg', 'image/svg+xml']], ['/data/dataset.json', [null, 'application/json']],
   ['/vendor/leaflet.css', ['vendor/leaflet.css', 'text/css']], ['/vendor/leaflet.js', ['vendor/leaflet.js', 'text/javascript']]
 ]);
@@ -294,6 +294,7 @@ try {
   await test('trip_settings_scroll_without_hiding_the_compare_button', async () => {
     await dimensions(1440, 900);
     await navigate();
+    await click('[data-go=plan]'); // the form lives in the Plan view
     const desktop = await evaluate(`(() => {
       document.querySelectorAll('.step').forEach(section => { section.open = true; });
       const form = document.querySelector('.controls form');
@@ -312,6 +313,7 @@ try {
     for (const width of [390, 320]) {
       await dimensions(width, 844, true);
       await navigate();
+      await click('[data-go=plan]');
       const mobile = await evaluate(`(() => {
         document.querySelectorAll('.step').forEach(section => { section.open = true; });
         const body = document.querySelector('.form-fields');

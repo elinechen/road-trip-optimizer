@@ -1,6 +1,9 @@
+import { ZONES, solarWindow, compareOptions, reasonsOf, demoPrice } from './rules.mjs';
+export { ZONES, solarWindow, scoreKey, compareOptions, reasonsOf, advisoriesOf, demoPrice, pointAt } from './rules.mjs';
+
+export const CONTRACT = 2;
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
-const ZONES = { Arizona: 'America/Phoenix', Nevada: 'America/Los_Angeles' };
 const formats = new Map(Object.values(ZONES).map(zone => [zone,
   new Intl.DateTimeFormat('en-CA', {
     timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
@@ -55,20 +58,6 @@ export function allocateDrive(daily, start, end, zone) {
     daily[date] = (daily[date] ?? 0) + (stop - start) / 1000;
     start = stop;
   }
-}
-
-function solarWindow(day, lat, lon) {
-  const year = new Date(day).getUTCFullYear();
-  const yearStart = Date.UTC(year, 0, 1);
-  const g = 2 * Math.PI * (day - yearStart) / (Date.UTC(year + 1, 0, 1) - yearStart);
-  const { cos, sin, tan, acos, PI } = Math;
-  const eq = 229.18 * (0.000075 + 0.001868*cos(g) - 0.032077*sin(g) - 0.014615*cos(2*g) - 0.040849*sin(2*g));
-  const dec = 0.006918 - 0.399912*cos(g) + 0.070257*sin(g) - 0.006758*cos(2*g)
-    + 0.000907*sin(2*g) - 0.002697*cos(3*g) + 0.00148*sin(3*g);
-  const latitude = lat * PI / 180;
-  const angle = acos(cos(90.833 * PI / 180) / (cos(latitude) * cos(dec)) - tan(latitude) * tan(dec)) * 180 / PI;
-  const noon = 720 - 4 * lon - eq;
-  return [day + (noon - 4 * angle) * 60_000, day + (noon + 4 * angle) * 60_000];
 }
 
 function exposure(start, seconds, gap, edge, solarCache) {
@@ -135,6 +124,51 @@ function analyze(detail, start, duration, mode, solarCache) {
   };
 }
 
+// Contract V2: the planner's own night estimate (shift 0: every edge at its nominal time,
+// the untimed gap after the last edge) as ordered runs of day, night and unassessed time.
+// Runs: [state, from_s, to_s, from_pos, to_pos]; seconds after departure rounded to 1 ms;
+// pos = edge index + fraction along that edge (rounded to 1e-6), null for unassessed time with no geometry.
+const ms = value => Math.round(value * 1000) / 1000;
+function lightRuns(detail, start, duration, solarCache) {
+  const totals = { day: 0, night: 0, unassessed: 0 };
+  const runs = [];
+  // Pieces arrive in time order and touch. A run starts where the previous one ended; a piece
+  // shorter than the 1 ms run resolution is absorbed by the run before it (totals stay exact).
+  const add = (state, from, to, p0, p1) => {
+    if (!(to > from)) return;
+    totals[state] += (to - from) / 1000;
+    const last = runs.at(-1);
+    const end = ms((to - start) / 1000);
+    if (last && last[0] === state) { last[2] = end; last[4] = p1; return; }
+    const begin = last ? last[2] : ms((from - start) / 1000);
+    if (end > begin) runs.push([state, begin, end, p0, p1]);
+    else if (last) last[2] = Math.max(last[2], end);
+  };
+  let elapsed = 0;
+  detail.edges.forEach((stored, index) => {
+    const [seconds, lat, lon] = Array.isArray(stored) ? stored : [stored.seconds, stored.lat, stored.lon];
+    const t0 = start + elapsed * 1000;
+    const t1 = t0 + seconds * 1000;
+    const at = t => Math.round((index + (seconds > 0 ? (t - t0) / (seconds * 1000) : 0)) * 1e6) / 1e6;
+    let cursor = t0;
+    for (let day = Math.floor((t0 - 7 * HOUR) / DAY) * DAY; day <= t1 - 7 * HOUR; day += DAY) {
+      const key = [day, lat, lon].join('/');
+      if (!solarCache.has(key)) solarCache.set(key, solarWindow(day, lat, lon));
+      const [sunrise, sunset] = solarCache.get(key);
+      const [a, b] = [Math.max(t0, sunrise), Math.min(t1, sunset)];
+      if (b > a) {
+        add('night', cursor, a, at(cursor), at(a));
+        add('day', a, b, at(a), at(b));
+        cursor = b;
+      }
+    }
+    add('night', cursor, t1, at(cursor), at(t1));
+    elapsed += seconds;
+  });
+  add('unassessed', start + elapsed * 1000, start + duration * 1000, null, null);
+  return { basis: 'estimate', runs, day_seconds: totals.day, night_seconds: totals.night, unassessed_seconds: totals.unassessed };
+}
+
 function integer(value, low, high, label) {
   if (!Number.isInteger(value) || value < low || value > high) {
     throw new InputError(label + ' must be between ' + low + ' and ' + high + '.');
@@ -158,7 +192,6 @@ function money(value) {
   throw new InputError('Enter a nonnegative amount with up to two decimal places.');
 }
 
-export const demoPrice = city => ({ 1: 80, 9: 130 }[city] ?? 100);
 const lookup = rows => new Map(rows.map(row => [row.id, row]));
 const sum = values => values.reduce((total, value) => total + value, 0);
 const isList = (rows, low, high) => Array.isArray(rows) && rows.length >= low && rows.length <= high;
@@ -240,6 +273,9 @@ export function plan(data, input) {
   const first = clock(date, start, zone(route[0]));
   const solarCache = new Map();
   const evaluations = new Map();
+  const lights = [];
+  const lightIndex = new Map();
+  let lastInstant = first;
 
   function drive(a, b, instant, section) {
     const key = a + '-' + b;
@@ -262,9 +298,15 @@ export function plan(data, input) {
       verdict: mode === 'flexible' ? 'meets' : 'unverified', night_bounds: null, road_night: null,
       lighting_unknown: null, review_seconds: seconds
     };
+    if (!lightIndex.has(analysisKey)) {
+      lightIndex.set(analysisKey, lights.length);
+      lights.push({ leg: key, departure: stamp(instant, a), ...(analysisAvailable ? lightRuns(detail, instant, seconds, solarCache)
+        : { basis: 'none', runs: [['unassessed', 0, ms(seconds), null, null]], day_seconds: 0, night_seconds: 0, unassessed_seconds: seconds }) });
+    }
     return [{
       key, origin: a, destination: b, seconds, meters, day: section + 1, departure: stamp(instant, a),
-      arrival: stamp(end, b), coverage: analysisAvailable ? 'detailed' : (detail ? 'geometry_only' : 'matrix_only'), ...analysis
+      arrival: stamp(end, b), coverage: analysisAvailable ? 'detailed' : (detail ? 'geometry_only' : 'matrix_only'), ...analysis,
+      light: lightIndex.get(analysisKey)
     }, end];
   }
 
@@ -318,9 +360,10 @@ export function plan(data, input) {
       }
     } catch (error) {
       if (!(error instanceof InvalidLocalTime)) throw error;
-      rejected.push({ key, cities: chosen, reason: error.message });
+      rejected.push({ key, cities: chosen, reason: error.message, code: 'invalid_local_time' });
       continue;
     }
+    lastInstant = Math.max(lastInstant, instant);
     const verdicts = new Set(legs.map(leg => leg.verdict));
     let status = 'meets';
     if (verdicts.has('outside')) status = 'outside';
@@ -341,8 +384,27 @@ export function plan(data, input) {
       legs, timeline
     });
   }
-  const rank = (a, b) => Number(a.status !== 'meets') - Number(b.status !== 'meets')
-    || a.score - b.score || (a.key < b.key ? -1 : Number(a.key > b.key));
-  const best = options.filter(option => option.eligible).sort(rank)[0];
-  return { route, options, rejected, recommendation: best?.key ?? null, price_source: source };
+  // Drop light entries used only by options that were later rejected (DST), keeping first-use order.
+  const used = [...new Set(options.flatMap(option => option.legs.map(leg => leg.light)))].sort((x, y) => x - y);
+  const remap = new Map(used.map((index, position) => [index, position]));
+  for (const option of options) for (const leg of option.legs) leg.light = remap.get(leg.light);
+  const kept = used.map(index => lights[index]);
+  const ranked = options.filter(option => option.eligible).sort(compareOptions).map(option => option.key);
+  const unranked = options.filter(option => !option.eligible).sort(compareOptions).map(option => option.key);
+  for (const option of options) {
+    option.rank = option.eligible ? ranked.indexOf(option.key) + 1 : null;
+    option.reasons = reasonsOf(option);
+  }
+  // Sunrise and sunset at each route city for every day the comparison covers (days anchored at UTC-7, as above).
+  const sun = route.map(city => {
+    const { lat, lon } = cities.get(city);
+    const days = [];
+    for (let day = Math.floor((first - 7 * HOUR) / DAY) * DAY; day <= lastInstant - 7 * HOUR; day += DAY) {
+      const [sunrise, sunset] = solarWindow(day, lat, lon).map(Math.round);
+      days.push([isoDate(day), stamp(sunrise, city), stamp(sunset, city)]);
+    }
+    return { city, days };
+  });
+  return { route, options, rejected, recommendation: ranked[0] ?? null, price_source: source,
+    contract: CONTRACT, ranked, unranked, lights: kept, sun };
 }

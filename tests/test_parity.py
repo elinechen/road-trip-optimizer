@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
 from etl import dataset
 from matching import Place, match
-from reference import DataUnavailable, demo_price, plan
+from reference import DataUnavailable, demo_price, plan, score_key
 
 RELEASE_DATA = dataset()
 
@@ -85,6 +85,18 @@ def python_result(data, item):
 
 
 class Parity(unittest.TestCase):
+    def compare_results(self, expected, seen, path=""):
+        """Every field, including ranked, unranked and rank, must match exactly (numbers within .001)."""
+        self.compare(expected, seen, path)
+        if "result" in expected:
+            result = expected["result"]
+            self.assertEqual(result["recommendation"], (result["ranked"] or [None])[0], path)
+            options = {o["key"]: o for o in result["options"]}
+            self.assertEqual(sorted(result["ranked"] + result["unranked"]), sorted(options), path)
+            for index, key in enumerate(result["ranked"]):
+                self.assertEqual(options[key]["rank"], index + 1, path)
+            self.assertTrue(all(options[key]["rank"] is None for key in result["unranked"]), path)
+
     def compare(self, expected, seen, path=""):
         if isinstance(expected, dict):
             self.assertEqual(set(expected), set(seen), path)
@@ -109,7 +121,16 @@ class Parity(unittest.TestCase):
         self.assertEqual(len(js), len(inputs))
         for (name, item), actual in zip(inputs.items(), js):
             with self.subTest(name=name):
-                self.compare(python_result(RELEASE_DATA, item), actual)
+                self.compare_results(python_result(RELEASE_DATA, item), actual, name)
+
+    def test_score_key_rounding(self):
+        scores = [0, 80, 130.0000005, 887.4366666666665, 887.4366666666667, 1.0000015, 2.5000005,
+                  0.49999999999999994e-6, 0.0000005, 50070.012937499996, 50070.0129375, 700000000.0000005]
+        script = ("import { scoreKey } from './web/rules.mjs';"
+                  "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(scoreKey)))")
+        seen = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", script, json.dumps(scores)],
+                                                  cwd=ROOT, text=True))
+        self.assertEqual([score_key(value) for value in scores], seen)
 
     def test_missing_route(self):
         missing = deepcopy(RELEASE_DATA)

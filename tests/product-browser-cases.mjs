@@ -30,6 +30,7 @@ export async function productCases(qa) {
   const init = async () => {
     await dimensions(1440, 900);
     await openPlanner();
+    await click('[data-go=plan]'); // the form lives in the Plan view
     if (generated) {
       await provideLodgingTotals();
       await compare();
@@ -39,6 +40,7 @@ export async function productCases(qa) {
     await provideLodgingTotals();
     await click('#run');
     await until("document.querySelector('#status').textContent === 'Comparison complete.'");
+    await click('[data-go=plan]'); // back to the form, as a visitor editing the trip would
   };
   const heading = () => evaluate("document.querySelector('#results h3')?.textContent ?? ''");
   const timeline = () => evaluate("[...document.querySelectorAll('#results .event')].map(e=>e.textContent).join(' | ')");
@@ -176,6 +178,12 @@ export async function productCases(qa) {
     const attraction = dataset.attractions.find(place => place.city === 7 && place.type === 'viewpoint');
     const lodging = dataset.hotels.find(place => place.city === 1);
     await fill('#offers .offer:first-child select', lodging.id, 'change');
+    // Real trips start with no visits picked, so pick the one this case needs.
+    await evaluate(`(() => {
+      const row = [...document.querySelectorAll('#visits .visit-row')].find(r => r.querySelector('label').textContent.startsWith(${JSON.stringify(attraction.name)}));
+      const check = row.querySelector('input[type=checkbox]');
+      if (!check.checked) check.click();
+    })()`);
     await live();
     const marker = await evaluate(`(() => {
       const map = window.qaMap;
@@ -352,7 +360,8 @@ export async function productCases(qa) {
     await fill('#date', '2027-02-15');
     await fill('#start', '23:45');
     await compare();
-    assert.match(await timeline(), /2027-02-15.*UTC-08:00.*2027-02-16.*UTC-07:00/);
+    assert.match(await evaluate("[...document.querySelectorAll('#results .event time')].map(e=>e.dateTime).join(' | ')"),
+      /2027-02-15T[\d:.]+-08:00.*2027-02-16T[\d:.]+-07:00/);
     await setRoute([7, 9, 1]);
     await fill('#date', '2027-03-13');
     await fill('#start', '14:00');
